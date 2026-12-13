@@ -48,8 +48,11 @@ def check_gate(text: str) -> None:
     assert body.strip(), "line is blank"
     assert body == body.strip(), "line must not pad with whitespace"
     assert "\n" not in body, "note must be exactly one line"
-    # Plain ASCII keeps the byte count the judge sees predictable.
+    # Plain ASCII keeps the byte count the judge sees predictable:
+    # one character is one byte, so the Size column the judge's
+    # tie-break reads is exactly the character count checked above.
     assert body.isascii(), "line must be plain ASCII"
+    assert len(text.encode("utf-8")) == len(text), "bytes must equal chars"
 
 
 def main() -> None:
